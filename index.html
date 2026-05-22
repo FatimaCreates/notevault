@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NoteVault</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-icon">◈</span>
+        <span class="brand-name">NoteVault</span>
+      </div>
+      <div class="search-wrap">
+        <input id="search" class="search" type="text" placeholder="Search notes…" autocomplete="off" />
+        <span class="search-icon">⌕</span>
+      </div>
+      <div class="color-filters" id="colorFilters">
+        <button class="cf-btn active" data-color="">All</button>
+        <button class="cf-btn" data-color="default">—</button>
+        <button class="cf-btn" data-color="rose">Rose</button>
+        <button class="cf-btn" data-color="amber">Amber</button>
+        <button class="cf-btn" data-color="sage">Sage</button>
+        <button class="cf-btn" data-color="sky">Sky</button>
+        <button class="cf-btn" data-color="violet">Violet</button>
+      </div>
+      <div class="notes-list" id="notesList"></div>
+      <button class="new-btn" id="newBtn">+ New Note</button>
+    </aside>
+
+    <!-- Editor -->
+    <main class="editor-pane" id="editorPane">
+      <div class="empty-state" id="emptyState">
+        <div class="empty-glyph">◈</div>
+        <p>Select a note or create a new one</p>
+      </div>
+
+      <div class="editor" id="editor" style="display:none">
+        <div class="editor-toolbar">
+          <div class="color-picker" id="colorPicker">
+            <button class="cp-swatch active" data-color="default" title="Default"></button>
+            <button class="cp-swatch rose"    data-color="rose"    title="Rose"></button>
+            <button class="cp-swatch amber"   data-color="amber"   title="Amber"></button>
+            <button class="cp-swatch sage"    data-color="sage"    title="Sage"></button>
+            <button class="cp-swatch sky"     data-color="sky"     title="Sky"></button>
+            <button class="cp-swatch violet"  data-color="violet"  title="Violet"></button>
+          </div>
+          <div class="toolbar-actions">
+            <button class="tb-btn pin-btn" id="pinBtn" title="Pin note">☆</button>
+            <button class="tb-btn delete-btn" id="deleteBtn" title="Delete note">⌫</button>
+          </div>
+        </div>
+        <input  id="noteTitle" class="note-title" type="text" placeholder="Title…" />
+        <textarea id="noteBody" class="note-body" placeholder="Write something…"></textarea>
+        <div class="save-row">
+          <span class="save-status" id="saveStatus"></span>
+          <button class="save-btn" id="saveBtn">Save</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Delete confirm modal -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <p>Delete this note permanently?</p>
+      <div class="modal-actions">
+        <button id="modalCancel">Cancel</button>
+        <button id="modalConfirm" class="modal-danger">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

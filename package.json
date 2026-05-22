@@ -1,0 +1,17 @@
+{
+  "name": "notevault",
+  "version": "1.0.0",
+  "description": "A persistent notes app with full-text search, color tags, and pin support.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.2.1",
+    "sql.js": "^1.14.1"
+  }
+}
